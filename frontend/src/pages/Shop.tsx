@@ -123,7 +123,7 @@ export default function Shop() {
               )}
             </div>
 
-            <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+            <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
               Power Your Workouts With{" "}
               <span className="text-purple-400">Clean Supplements &amp; Gear</span>
             </h1>
