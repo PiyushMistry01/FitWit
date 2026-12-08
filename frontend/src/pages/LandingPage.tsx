@@ -42,7 +42,7 @@ export default function LandingPage() {
               Smart Fuel. <span className="text-purple-400">Serious Gear.</span>
             </h1>
             <p className="text-base leading-relaxed text-zinc-300 sm:text-lg">
-              FitWit is your spot for daily training essentials—bringing together
+              FitWit is your spot for daily training essentials, bringing together
               clean consumables like protein powders, creatine, pre-workouts, and
               protein bars alongside reliable gym gear like bags, shakers,
               gloves, and belts.
