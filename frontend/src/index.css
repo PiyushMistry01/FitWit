@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+html,
+body {
+  scroll-behavior: smooth;
+  overscroll-behavior-y: none;
+}
+
+@media (min-width: 1024px) {
+  html.landing-scale {
+    font-size: 90%;
+  }
+}
+
+@keyframes slideRightFast {
+  0% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  20% {
+    transform: translateX(28px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(320px);
+    opacity: 0.75;
+  }
+}
+
+.animate-slide-right-fast {
+  animation: slideRightFast 1s cubic-bezier(0.35, 0, 0.85, 1) forwards;
+}
+
+@keyframes gentle-hang-sway {
+  0%,
+  100% {
+    transform: rotate(-0.8deg);
+  }
+  50% {
+    transform: rotate(0.8deg);
+  }
+}
+
+.animate-gentle-hang {
+  transform-origin: top center;
+  animation: gentle-hang-sway 5s ease-in-out infinite;
+  will-change: transform;
+}

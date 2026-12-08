@@ -1,0 +1,77 @@
+[
+  {
+    "id": "FW-872789-338",
+    "userId": "a5c3ec3a-2507-4059-8ada-a266ef0c233e",
+    "createdAt": "2026-12-08T08:01:12.789Z",
+    "status": "Cancelled",
+    "items": [
+      {
+        "productId": "p27",
+        "name": "DualChamber Pro Shaker (750ml)",
+        "price": 699,
+        "unit": "750 ml",
+        "quantity": 1,
+        "image": "/images/sha.jpg"
+      }
+    ],
+    "shipping": {
+      "address": "6,hardev krupa",
+      "phone": "9082917795",
+      "pinCode": "421202"
+    },
+    "paymentMethod": "UPI (GPay / PhonePe / Paytm)",
+    "subtotal": 699,
+    "deliveryFee": 79,
+    "total": 778
+  },
+  {
+    "id": "FW-586775-225",
+    "userId": "3821a413-c52b-4188-9f84-bea50aad9139",
+    "createdAt": "2026-12-08T07:56:26.775Z",
+    "status": "Cancelled",
+    "items": [
+      {
+        "productId": "p23",
+        "name": "AeroMesh Breathable Gloves",
+        "price": 599,
+        "unit": "Pair",
+        "quantity": 1,
+        "image": "/images/glo.jpg"
+      }
+    ],
+    "shipping": {
+      "address": "6,hardev krupa",
+      "phone": "9082917795",
+      "pinCode": "421202"
+    },
+    "paymentMethod": "UPI (GPay / PhonePe / Paytm)",
+    "subtotal": 599,
+    "deliveryFee": 79,
+    "total": 678
+  },
+  {
+    "id": "FW-119094-492",
+    "userId": "a5c3ec3a-2507-4059-8ada-a266ef0c233e",
+    "createdAt": "2026-12-08T07:48:39.094Z",
+    "status": "Cancelled",
+    "items": [
+      {
+        "productId": "p6",
+        "name": "PowerCreatine 500g Value Pack",
+        "price": 1999,
+        "unit": "500 g (166 servings)",
+        "quantity": 1,
+        "image": "/images/cre.jpg"
+      }
+    ],
+    "shipping": {
+      "address": "6,hardev krupa",
+      "phone": "9082917795",
+      "pinCode": "421202"
+    },
+    "paymentMethod": "UPI (GPay / PhonePe / Paytm)",
+    "subtotal": 1999,
+    "deliveryFee": 0,
+    "total": 1999
+  }
+]
