@@ -65,7 +65,7 @@ export default function Cart() {
             <span className="inline-block rounded-full border border-purple-500/40 bg-purple-500/15 px-3 py-0.5 text-xs font-semibold text-purple-300">
               Your Bag
             </span>
-            <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+            <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
               Shopping Cart
             </h1>
             <p className="mt-1 text-sm text-zinc-400">

@@ -181,7 +181,7 @@ export default function ProductDetail() {
                     </span>
                   </div>
 
-                  <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+                  <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
                     {product.name}
                   </h1>
 
@@ -191,7 +191,7 @@ export default function ProductDetail() {
                   </p>
 
                   <div className="mt-5 flex items-baseline gap-5">
-                    <span className="text-3xl font-extrabold text-white">
+                    <span className="text-2xl font-extrabold text-white sm:text-3xl">
                       ₹{product.price.toLocaleString("en-IN")}
                     </span>
                     <span
