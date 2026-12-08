@@ -107,7 +107,7 @@ export default function Checkout() {
       total: grandTotal,
     };
 
-    // Mandatory 3-second processing loader + API call
+    //5-second processing loader + API call
     const minDelay = new Promise((resolve) => window.setTimeout(resolve, 5000));
 
     try {
@@ -135,7 +135,7 @@ export default function Checkout() {
       <Navbar />
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-9 sm:px-8">
-        {/* 3-Second Processing Overlay */}
+        {/* 5-Second Processing*/}
         {isProcessing && (
           <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-zinc-950/90 px-4 backdrop-blur-sm">
             <div className="h-12 w-12 animate-spin rounded-full border-4 border-zinc-700 border-t-purple-500" />

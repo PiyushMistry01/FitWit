@@ -36,7 +36,6 @@ export default function Cart() {
         }
         setStockByProductId(map);
       } catch {
-        // Fallback to item.stock inside cartSlice if network fails
       }
     };
 
