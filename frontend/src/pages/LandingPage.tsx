@@ -33,15 +33,15 @@ export default function LandingPage() {
     <div className="min-h-screen bg-zinc-800 text-zinc-900">
       <Navbar />
       <main className="max-w-full px-4 py-6 sm:px-6">
-        <section className="grid items-center gap-8 rounded-3xl border-3 border-purple-500 bg-zinc-950 p-6 text-white sm:p-10 lg:grid-cols-2">
+        <section className="grid items-center gap-8 rounded-3xl border-3 border-zinc-700 bg-zinc-950 p-6 text-white sm:p-10 lg:grid-cols-2">
           <div className="space-y-5">
-            <span className="inline-block rounded-full bg-purple-500/20 px-3.5 py-1 text-sm sm:text-base font-semibold uppercase tracking-wider text-purple-300">
+            <span className="inline-block rounded-full bg-purple-500/20 px-3.5 py-1 text-xs sm:text-base font-semibold uppercase tracking-wider text-purple-300">
               Welcome to FitWit
             </span>
-            <h1 className="text-3xl font-extrabold leading-tight sm:text-5xl">
+            <h1 className="text-2xl font-extrabold leading-tight sm:text-5xl">
               Smart Fuel. <span className="text-purple-400">Serious Gear.</span>
             </h1>
-            <p className="text-lg leading-relaxed text-zinc-300">
+            <p className="text-base leading-relaxed text-zinc-300 sm:text-lg">
               FitWit is your spot for daily training essentials—bringing together
               clean consumables like protein powders, creatine, pre-workouts, and
               protein bars alongside reliable gym gear like bags, shakers,
@@ -60,7 +60,7 @@ export default function LandingPage() {
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-2xl border-3 border-purple-500">
+          <div className="overflow-hidden rounded-2xl border-3 border-zinc-700">
             <img
               src={lp1}
               alt="Training session at gym"
@@ -70,29 +70,29 @@ export default function LandingPage() {
         </section>
 
         <section className="mt-6 grid gap-6 md:grid-cols-2">
-          <div className="rounded-2xl border-3 border-purple-500 bg-zinc-950 p-6 text-white">
+          <div className="rounded-2xl border-3 border-zinc-700 bg-zinc-950 p-6 text-white">
             <img
               src={lp2}
               alt="Supplements and nutrition"
-              className="mb-4 h-48 border-y-3 border-purple-500 w-full rounded-xl object-cover"
+              className="mb-4 h-48 border-3 border-zinc-700 w-full rounded-xl object-cover"
             />
-            <h2 className="text-xl font-bold text-purple-400">Consumables</h2>
-            <p className="mt-2 text-lg leading-relaxed text-zinc-300">
+            <h2 className="text-lg font-bold text-purple-400 sm:text-xl">Consumables</h2>
+            <p className="mt-2 text-base leading-relaxed text-zinc-300 sm:text-lg">
               Protein powders, creatine, pre-workouts, and protein bars picked
               to support daily recovery, energy, and consistency.
             </p>
           </div>
 
-          <div className="rounded-2xl border-3 border-purple-500 bg-zinc-950 p-6 text-white">
+          <div className="rounded-2xl border-3 border-zinc-700 bg-zinc-950 p-6 text-white">
             <img
               src={lp3}
               alt="Gym bags, shakers, gloves and belts"
-              className="mb-4 h-48 border-y-3 border-purple-500 w-full rounded-xl object-cover"
+              className="mb-4 h-48 border-3 border-zinc-700 w-full rounded-xl object-cover"
             />
-            <h2 className="text-xl font-bold text-purple-400">
+            <h2 className="text-lg font-bold text-purple-400 sm:text-xl">
               Gear & Accessories
             </h2>
-            <p className="mt-2 text-lg leading-relaxed text-zinc-300">
+            <p className="mt-2 text-base leading-relaxed text-zinc-300 sm:text-lg">
               Gym bags, shakers, gloves, and gym belts made for everyday
               sessions, grip, and support without fuss.
             </p>

@@ -81,6 +81,7 @@ export default function FAQs() {
       const { data } = await axiosClient.post("/messages", {
         userId: user.id,
         name: user.name,
+        email: user.email ?? "",
         question: question.trim(),
       });
 
@@ -102,12 +103,12 @@ export default function FAQs() {
 
   return (
     <section className="max-w-full scroll-mt-26 px-4 pb-8 sm:px-6" id="FAQs">
-      <div className="rounded-3xl border-3 border-purple-500 bg-zinc-950 p-6 text-white sm:p-10">
+      <div className="rounded-3xl border-3 border-zinc-700 bg-zinc-950 p-6 text-white sm:p-10">
         <span className="inline-block rounded-full bg-purple-500/20 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-purple-300">
           FAQs
         </span>
 
-        <h2 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
+        <h2 className="mt-4 text-2xl font-extrabold tracking-tight sm:text-4xl">
           Frequently Asked Questions
         </h2>
 
@@ -118,7 +119,7 @@ export default function FAQs() {
             return (
               <div
                 key={index}
-                className="rounded-2xl border-2 border-purple-500/50 bg-zinc-900/80 transition hover:border-purple-400"
+                className="rounded-2xl border-3 border-zinc-700/50 bg-zinc-900/80 transition hover:border-purple-400"
               >
                 <button
                   type="button"

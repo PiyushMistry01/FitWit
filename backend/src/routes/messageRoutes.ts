@@ -10,6 +10,7 @@ interface QuestionMessage {
   id: string;
   userId: string;
   name: string;
+  email:string;
   question: string;
   createdAt: string;
 }
@@ -31,6 +32,7 @@ const saveMessages = async (messages: QuestionMessage[]) => {
 router.post("/", async (req, res) => {
   const userId = req.body?.userId?.trim();
   const name = req.body?.name?.trim();
+  const email = req.body?.email?.trim().toLowerCase() || "";
   const question = req.body?.question?.trim();
 
   if (!userId || !name) {
@@ -47,6 +49,7 @@ router.post("/", async (req, res) => {
     id: crypto.randomUUID(),
     userId,
     name,
+    email,
     question,
     createdAt: new Date().toISOString(),
   };

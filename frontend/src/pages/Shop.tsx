@@ -2,8 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import axiosClient from "../api/axiosClient";
 import Navbar from "../components/Navbar";
-import { UseAppDispatch, UseAppSelector } from "../app/hooks";
-import { addToCart } from "../features/cart/cartSlice";
+import { UseAppSelector } from "../app/hooks";
 import Footer from "../components/Footer";
 
 export interface Product {
@@ -32,10 +31,9 @@ export default function Shop() {
   const [sortOrder, setSortOrder] = useState<SortOrder>("default");
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
-  const [addedIds, setAddedIds] = useState<Record<string, boolean>>({});
 
-  const dispatch = UseAppDispatch();
   const cartItems = UseAppSelector((state) => state.cart.items);
+  const user = UseAppSelector((state) => state.auth.user);
 
   useEffect(() => {
     let active = true;
@@ -105,33 +103,11 @@ export default function Shop() {
     setSelectedCategory("All");
   };
 
-  const handleAddToCart = (product: Product) => {
-    const baseStock = Math.max(0, product.stock ?? 5);
-    const inCartQty =
-      cartItems.find((item) => item.productId === product.id)?.quantity ?? 0;
-    const remainingStock = Math.max(0, baseStock - inCartQty);
-
-    if (!product.inStock || remainingStock <= 0) return;
-
-    dispatch(addToCart({ product, quantity: 1 }));
-
-    setAddedIds((prev) => ({ ...prev, [product.id]: true }));
-    window.setTimeout(() => {
-      setAddedIds((prev) => {
-        const copy = { ...prev };
-        delete copy[product.id];
-        return copy;
-      });
-    }, 1000);
-  };
-
-  const user = UseAppSelector((state)=>state.auth.user)
-
   return (
     <div className="flex min-h-screen flex-col bg-zinc-900 text-white">
       <Navbar />
 
-      <main className="mx-auto w-full max-w-full flex-1 px-5 py-9 sm:px-8">
+      <main className="mx-auto w-full max-w-full flex-1 px-4 py-9 sm:px-8">
         {/* Page Heading + Right Side Quick Info */}
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
           <div>
@@ -151,12 +127,12 @@ export default function Shop() {
               Power Your Workouts With{" "}
               <span className="text-purple-400">Clean Supplements &amp; Gear</span>
             </h1>
-            <p className="mt-1 text-sm text-zinc-400">
+            <p className="hidden sm:inline mt-1 text-sm text-zinc-400">
               Supplements, daily nutrition, and reliable gym essentials.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="hidden items-center gap-3 lg:flex">
             <div className="rounded-2xl border border-zinc-700 bg-zinc-950/80 px-4 py-2.5">
               <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
                 Showing
@@ -200,13 +176,13 @@ export default function Shop() {
             )}
           </div>
 
-          <div className="flex flex-wrap gap-2 rounded-xl border border-zinc-600 bg-zinc-900 p-1">
+          <div className="flex w-full items-center justify-between gap-1 rounded-xl border border-zinc-600 bg-zinc-900 p-1 sm:w-auto sm:justify-start sm:gap-2">
             {GROUPS.map((group) => (
               <button
                 key={group}
                 type="button"
                 onClick={() => handleGroupSelect(group)}
-                className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition sm:text-sm ${
+                className={`flex-1 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-center text-xs font-semibold transition sm:flex-none sm:px-3.5 sm:text-sm ${
                   selectedGroup === group
                     ? "bg-purple-500 text-zinc-950"
                     : "text-zinc-300 hover:text-white"
@@ -220,7 +196,7 @@ export default function Shop() {
 
         {/* Sub-Category Filter Pills + Sort by Price */}
         <div className="mt-4 flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
-          <div className="flex flex-wrap gap-2">
+          <div className="hidden flex-wrap gap-2 sm:flex">
             {categories.map((cat) => (
               <button
                 key={cat}
@@ -241,7 +217,7 @@ export default function Shop() {
           <div className="flex items-center gap-2 self-start sm:self-auto">
             <label
               htmlFor="sort-price"
-              className="text-base font-medium text-zinc-400"
+              className="text-sm font-medium text-zinc-400 sm:text-base"
             >
               Sort by:
             </label>
@@ -289,35 +265,35 @@ export default function Shop() {
         )}
 
         {!loading && !error && filteredProducts.length > 0 && (
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 grid grid-cols-2 gap-3.5 sm:mt-8 sm:gap-5 lg:grid-cols-4">
             {filteredProducts.map((product) => {
               const baseStock = Math.max(0, product.stock ?? 5);
               const inCartQty =
                 cartItems.find((item) => item.productId === product.id)
                   ?.quantity ?? 0;
               const remainingStock = Math.max(0, baseStock - inCartQty);
-              const isAvailable = product.inStock && remainingStock > 0;
-              const isAdded = Boolean(addedIds[product.id]);
 
               return (
                 <div
                   key={product.id}
-                  className="group flex flex-col justify-between rounded-2xl border-2 border-zinc-600 bg-zinc-900/80 p-5 transition hover:border-purple-500/60"
+                  className="group flex flex-col justify-between rounded-2xl border-2 border-zinc-600 bg-zinc-900/80 p-3.5 transition hover:border-purple-500/60 sm:p-5"
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="rounded-full border border-purple-500/30 bg-purple-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-purple-300">
+                    <div className="flex flex-wrap items-center justify-between gap-1.5">
+                      <span className="rounded-full border border-purple-500/30 bg-purple-500/10 px-2 py-0.5 text-[10px] font-semibold text-purple-300 sm:px-2.5 sm:text-[11px]">
                         {product.category}
                       </span>
-                      <div className="flex items-center gap-2 text-xs font-semibold text-zinc-400">
+                      <div className="flex items-center gap-1.5 text-[11px] font-semibold text-zinc-400 sm:gap-2 sm:text-xs">
                         <span>{remainingStock} left</span>
-                        <span>• ★ {product.rating.toFixed(1)}</span>
+                        <span className="hidden sm:inline">
+                          • ★ {product.rating.toFixed(1)}
+                        </span>
                       </div>
                     </div>
 
                     <Link
                       to={`/product/${product.id}`}
-                      className="relative mb-4 mt-4 block h-50 w-full overflow-hidden rounded-xl bg-zinc-950"
+                      className="relative mb-3 mt-3 block h-36 w-full overflow-hidden rounded-xl bg-zinc-950 sm:mb-4 sm:mt-4 sm:h-50"
                     >
                       {product.image ? (
                         <img
@@ -333,38 +309,25 @@ export default function Shop() {
                     </Link>
 
                     <Link to={`/product/${product.id}`}>
-                      <h2 className="mt-3 text-lg font-bold text-white transition hover:text-purple-400">
+                      <h2 className="mt-2 line-clamp-2 text-sm font-bold text-white transition hover:text-purple-400 sm:mt-3 sm:text-lg">
                         {product.name}
                       </h2>
                     </Link>
-                    <p className="text-xs text-zinc-500">
+                    <p className="mt-0.5 text-[11px] text-zinc-500 sm:text-xs">
                       {product.group} • {product.unit}
-                    </p>
-                    <p className="mt-2.5 text-xs leading-relaxed text-zinc-300">
-                      {product.description}
                     </p>
                   </div>
 
-                  <div className="mt-5 flex items-center justify-between border-t-3 border-zinc-700 pt-4">
-                    <span className="text-lg font-extrabold text-white">
+                  <div className="mt-4 flex items-center justify-between border-t-2 border-zinc-700 pt-3 sm:mt-5 sm:border-t-3 sm:pt-4">
+                    <span className="text-base font-extrabold text-white sm:text-lg">
                       ₹{product.price.toLocaleString("en-IN")}
                     </span>
-                    <button
-                      type="button"
-                      disabled={!isAvailable}
-                      onClick={() => handleAddToCart(product)}
-                      className={`rounded-xl px-3.5 py-2 text-xs font-bold transition disabled:cursor-not-allowed disabled:opacity-50 ${
-                        isAdded
-                          ? "bg-emerald-400 text-zinc-950"
-                          : "bg-purple-500 text-zinc-950 hover:bg-purple-400"
-                      }`}
+                    <Link
+                      to={`/product/${product.id}`}
+                      className="text-xs font-semibold text-purple-400 transition hover:text-purple-300 sm:text-sm"
                     >
-                      {isAdded
-                        ? "Added"
-                        : isAvailable
-                        ? "Add to Cart"
-                        : "Out of Stock"}
-                    </button>
+                      View &rarr;
+                    </Link>
                   </div>
                 </div>
               );

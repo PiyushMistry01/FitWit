@@ -1,5 +1,6 @@
 import { UseAppSelector } from "../app/hooks";
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import axios from "axios";
 import axiosClient from "../api/axiosClient";
 
@@ -163,8 +164,6 @@ export default function OrderHistorySection() {
                     <span className="text-base font-extrabold text-white">
                       ₹{order.total.toLocaleString("en-IN")}
                     </span>
-
-                    
                   </div>
                 </div>
 
@@ -175,7 +174,12 @@ export default function OrderHistorySection() {
                       className="flex justify-between text-zinc-200"
                     >
                       <span>
-                        {item.name}{" "}
+                        <Link
+                          to={`/product/${item.productId}`}
+                          className="font-medium text-white transition hover:text-purple-400 hover:underline"
+                        >
+                          {item.name}
+                        </Link>{" "}
                         <span className="text-xs text-zinc-400">
                           ({item.unit}) × {item.quantity}
                         </span>
@@ -197,42 +201,41 @@ export default function OrderHistorySection() {
                   </span>
                 </div>
 
-                {!isCancelled && (
-                      isConfirming ? (
-                        <div className="flex mt-4 w-60 items-center gap-2 rounded-xl border border-red-500/40 bg-red-950/30 px-2.5 py-1">
-                          <span className="text-sm  font-semibold text-red-200">
-                            Are you sure?
-                          </span>
-                          <button
-                            type="button"
-                            disabled={isCancelling}
-                            onClick={() => handleCancelOrder(order.id)}
-                            className="rounded-lg ml-4  bg-red-500 px-2.5 py-1 text-sm font-bold text-white transition hover:bg-red-400 disabled:cursor-not-allowed disabled:opacity-50"
-                          >
-                            {isCancelling ? "Cancelling..." : "Yes"}
-                          </button>
-                          <button
-                            type="button"
-                            disabled={isCancelling}
-                            onClick={() => setConfirmingId(null)}
-                            className="rounded-lg border border-zinc-600 bg-zinc-900 px-2.5 py-1 text-xs font-semibold text-zinc-300 transition hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
-                          >
-                            No
-                          </button>
-                        </div>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setActionError(null);
-                            setConfirmingId(order.id);
-                          }}
-                          className="rounded-xl mt-4 border border-red-500/40 bg-red-500/10 px-3 py-1.5 text-sm font-bold text-red-300 transition hover:bg-red-500/20"
-                        >
-                          Cancel Order
-                        </button>
-                      )
-                    )}
+                {!isCancelled &&
+                  (isConfirming ? (
+                    <div className="mt-4 flex w-60 items-center gap-2 rounded-xl border border-red-500/40 bg-red-950/30 px-2.5 py-1">
+                      <span className="text-sm font-semibold text-red-200">
+                        Are you sure?
+                      </span>
+                      <button
+                        type="button"
+                        disabled={isCancelling}
+                        onClick={() => handleCancelOrder(order.id)}
+                        className="ml-4 rounded-lg bg-red-500 px-2.5 py-1 text-sm font-bold text-white transition hover:bg-red-400 disabled:cursor-not-allowed disabled:opacity-50"
+                      >
+                        {isCancelling ? "Cancelling..." : "Yes"}
+                      </button>
+                      <button
+                        type="button"
+                        disabled={isCancelling}
+                        onClick={() => setConfirmingId(null)}
+                        className="rounded-lg border border-zinc-600 bg-zinc-900 px-2.5 py-1 text-xs font-semibold text-zinc-300 transition hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+                      >
+                        No
+                      </button>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActionError(null);
+                        setConfirmingId(order.id);
+                      }}
+                      className="mt-4 rounded-xl border border-red-500/40 bg-red-500/10 px-3 py-1.5 text-sm font-bold text-red-300 transition hover:bg-red-500/20"
+                    >
+                      Cancel Order
+                    </button>
+                  ))}
               </div>
             );
           })}
